@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package nereida.auth.v1;
+
+service AuthService {
+  rpc GetPermissions(GetPermissionsRequest) returns (GetPermissionsResponse) {}
+  rpc CheckPermission(CheckPermissionRequest) returns (CheckPermissionResponse) {}
+}
+
+message GetPermissionsRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+}
+
+message Permission {
+  string resource = 1;
+  string action = 2;
+}
+
+message GetPermissionsResponse {
+  repeated Permission permissions = 1;
+}
+
+message CheckPermissionRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+  string resource = 3;
+  string action = 4;
+}
+
+message CheckPermissionResponse {
+  bool allowed = 1;
+}
